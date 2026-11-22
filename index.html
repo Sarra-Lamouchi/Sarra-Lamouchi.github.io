@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sarra Lamouchi | Élève ingénieure IA — NLP, LLM, RAG &amp; vision</title>
+<meta name="description" content="Portfolio de Sarra Lamouchi, élève ingénieure en IA à l'ESSAI (Tunis) : NLP, LLM, systèmes RAG, computer vision.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F3F5FA; --surface:#FFFFFF; --ink:#16213A; --muted:#5B6478; --line:#DDE2EC;
+    --navy:#141D33; --accent:#7C4DDB; --accent-ink:#5A30B5; --chip:#ECE5FB; --gold:#F2B33D;
+    --radius:14px; --max:1100px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink); font:16px/1.65 Inter,system-ui,sans-serif; -webkit-font-smoothing:antialiased}
+  a{color:var(--accent-ink); text-decoration:none}
+  a:hover{text-decoration:underline}
+  h1,h2,h3{font-family:Sora,Inter,sans-serif; font-weight:600; line-height:1.2; margin:0; letter-spacing:-.01em}
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 28px}
+
+  /* ---------- header + tabs ---------- */
+  header{position:sticky; top:0; z-index:20; background:rgba(243,245,250,.9); backdrop-filter:blur(10px); border-bottom:1px solid var(--line)}
+  .topbar{display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:66px}
+  .brand{font-family:Sora,sans-serif; font-weight:700; font-size:17px; color:var(--ink); white-space:nowrap}
+  .brand:hover{text-decoration:none}
+  .tabs{display:flex; gap:2px; overflow-x:auto; scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{appearance:none; border:0; background:none; font:500 15px Inter,sans-serif; color:var(--muted); padding:8px 14px; border-radius:8px; cursor:pointer; white-space:nowrap; position:relative}
+  .tab:hover{color:var(--ink)}
+  .tab[aria-selected="true"]{color:var(--ink)}
+  .tab[aria-selected="true"]::after{content:""; position:absolute; left:14px; right:14px; bottom:-1px; height:2px; background:var(--accent); border-radius:2px}
+
+  /* ---------- views ---------- */
+  .view{display:none; padding:48px 0 72px; animation:fade .35s ease}
+  .view.active{display:block}
+  @keyframes fade{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
+
+  /* two-column sections, like a CV */
+  .sec{display:grid; grid-template-columns:230px 1fr; gap:40px; padding:44px 0; border-top:1px solid var(--line)}
+  .sec:first-child{border-top:0; padding-top:8px}
+  .sec > h2{font-size:24px}
+  .sec .intro{color:var(--muted); font-size:15px; margin:8px 0 0; font-weight:400; font-family:Inter}
+
+  /* hero */
+  .hero{display:grid; grid-template-columns:1.3fr 1fr; gap:64px; align-items:start; padding:40px 0 56px}
+  .eyebrow{display:inline-flex; align-items:center; gap:9px; background:var(--surface); border:1px solid var(--line); color:var(--ink); font-size:15px; font-weight:500; padding:8px 16px; border-radius:999px}
+  .eyebrow::before{content:""; width:7px; height:7px; border-radius:50%; background:#22A06B}
+  .hero h1{font-size:clamp(48px,7vw,84px); line-height:1.02; margin:22px 0 22px; font-weight:700; letter-spacing:-.05em; color:var(--navy)}
+  .lead{font-size:21px; line-height:1.6; color:var(--muted); max-width:620px; margin:0 0 34px}
+  .lead strong{color:var(--ink); font-weight:600}
+  .btns{display:flex; flex-wrap:wrap; gap:10px}
+  .btn{display:inline-flex; align-items:center; gap:8px; padding:13px 24px; border-radius:999px; font:500 14.5px Inter,sans-serif; border:1px solid var(--line); background:var(--surface); color:var(--ink); cursor:pointer}
+  .btn:hover{text-decoration:none; border-color:var(--ink)}
+  .btn.primary{background:var(--navy); border-color:var(--navy); color:#fff}
+  .btn.primary:hover{background:#000}
+  .btn svg{width:16px; height:16px}
+  .photo{justify-self:end; width:100%; max-width:420px; aspect-ratio:4/5; position:relative; margin-right:18px!important}
+  .photo::before{content:""; position:absolute; inset:18px -18px -18px 18px; background:var(--accent); border-radius:26px}
+  .photo .frame{position:absolute; inset:0; border-radius:26px; border:1.5px solid var(--navy); overflow:hidden; background:linear-gradient(140deg,#8B5CF6,#2A1B4F); display:grid; place-items:center; color:#fff; font:700 72px Sora,sans-serif}
+  .photo img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 20%}
+
+  .about p{margin:0 0 16px; font-size:16.5px}
+  .tags{display:flex; flex-wrap:wrap; gap:8px; list-style:none; padding:0; margin:6px 0 0}
+  .tags li{background:var(--chip); color:var(--accent-ink); font-size:13.5px; font-weight:500; padding:5px 12px; border-radius:999px}
+
+  /* timeline */
+  .timeline{list-style:none; padding:0; margin:0}
+  .timeline li{position:relative; padding:0 0 30px 30px}
+  .timeline li::before{content:""; position:absolute; left:4px; top:22px; bottom:0; width:1px; background:var(--line)}
+  .timeline li:last-child::before{display:none}
+  .timeline li::after{content:""; position:absolute; left:0; top:8px; width:9px; height:9px; border-radius:50%; border:2px solid var(--accent); background:var(--bg)}
+  .timeline time{font-size:13.5px; color:var(--muted)}
+  .timeline h3{font-size:18px; margin:2px 0 4px; font-weight:600}
+  .timeline h3 .org{color:var(--accent-ink)}
+  .timeline p{margin:0; color:var(--muted); font-size:15.5px}
+
+  /* project chooser */
+  .chooser{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:26px}
+  .chip{appearance:none; background:var(--surface); border:1px solid var(--line); border-radius:999px; padding:8px 16px; cursor:pointer; font:500 14.5px Inter,sans-serif; color:var(--muted)}
+  .chip:hover{color:var(--ink); border-color:var(--ink)}
+  .chip[aria-selected="true"]{background:var(--navy); border-color:var(--navy); color:#fff}
+
+  /* project card */
+  .project{display:none; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden}
+  .project.active{display:block; animation:fade .3s ease}
+  .banner{background:var(--navy); color:#fff; padding:34px 36px; display:grid; grid-template-columns:1fr auto; gap:24px; align-items:center; position:relative; overflow:hidden}
+  .banner h3{font:700 clamp(26px,3.4vw,36px)/1.1 Sora,sans-serif; color:#fff; max-width:420px}
+  .banner p{margin:10px 0 0; color:#AEB6CC; font-size:14.5px}
+  .banner .bar{width:26px; height:3px; background:var(--gold); border-radius:2px; margin-top:16px}
+  .banner .motif{font:600 13px/1.7 ui-monospace,Menlo,monospace; color:#7F8AA8; text-align:right; white-space:pre}
+  .banner .motif b{color:#C9B6FF; font-weight:600}
+  .banner .motif i{color:var(--gold); font-style:normal}
+  .media{margin:0; background:#0B1222}
+  .media video,.media img{width:100%; display:block}
+  .media figcaption{font-size:13px; color:#AEB6CC; padding:10px 20px 14px}
+  .pbody{padding:26px 36px 32px}
+  .pbody .meta{font-size:13px; color:var(--muted); margin-bottom:6px}
+  .pbody h4{font:600 20px Sora,sans-serif; margin:0 0 12px}
+  .pbody p{margin:0 0 14px; color:#323B52}
+  .stats{display:flex; flex-wrap:wrap; gap:10px; margin:6px 0 18px}
+  .stat{border:1px solid var(--line); border-radius:10px; padding:8px 14px; background:var(--bg)}
+  .stat b{display:block; font:700 19px Sora,sans-serif; color:var(--ink); line-height:1.25}
+  .stat span{font-size:12.5px; color:var(--muted)}
+  .stack{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 18px; padding:0; list-style:none}
+  .stack li{font-size:13px; background:var(--bg); border:1px solid var(--line); border-radius:6px; padding:2px 9px; color:var(--muted)}
+  .links{display:flex; flex-wrap:wrap; gap:20px; font-weight:500; font-size:15px}
+  .links a{display:inline-flex; align-items:center; gap:6px}
+  .links svg{width:16px; height:16px}
+  .live{display:inline-flex!important; align-items:center; gap:10px; background:linear-gradient(135deg,#7C4DDB,#4B2591); color:#fff!important; padding:11px 20px; border-radius:999px; font-weight:600; box-shadow:0 10px 24px -10px rgba(91,48,181,.7); transition:transform .15s, box-shadow .15s}
+  .live:hover{text-decoration:none; transform:translateY(-2px); box-shadow:0 14px 28px -10px rgba(91,48,181,.85)}
+  .live .arr{transition:transform .15s}
+  .live:hover .arr{transform:translate(2px,-2px)}
+  .pulse{width:9px; height:9px; border-radius:50%; background:#3BE38F; box-shadow:0 0 0 0 rgba(59,227,143,.7); animation:pulse 1.6s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(59,227,143,0)} 100%{box-shadow:0 0 0 0 rgba(59,227,143,0)}}
+  .links{align-items:center}
+  details{margin:0 0 16px}
+  summary{cursor:pointer; color:var(--accent-ink); font-weight:500; font-size:15px}
+  details ul{margin:10px 0 0; padding-left:20px; color:#323B52}
+  details li{margin-bottom:6px}
+
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:14px}
+  .mini{background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:20px}
+  .mini .k{font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:.05em; color:var(--accent-ink)}
+  .mini h5{font:600 17px Sora,sans-serif; margin:6px 0 8px}
+  .mini p{margin:0 0 10px; font-size:14.5px}
+
+  /* skills */
+  .skillgroup{margin-bottom:22px}
+  .skillgroup h3{font-size:16px; margin-bottom:10px}
+
+  /* contact */
+  .email{font:600 clamp(22px,3vw,30px) Sora,sans-serif; word-break:break-all}
+  .contact p{margin:0 0 16px; font-size:16.5px}
+
+  .cta{background:var(--navy); color:#fff; border-radius:20px; padding:48px 44px; position:relative; overflow:hidden}
+  .cta::after{content:""; position:absolute; right:-60px; top:-60px; width:220px; height:220px; border-radius:50%; background:radial-gradient(circle,rgba(124,77,219,.55),transparent 70%)}
+  .cta .eyebrow{background:rgba(255,255,255,.1); color:#E4DAFF}
+  .cta h2{color:#fff; font-size:clamp(28px,4vw,40px); margin:16px 0 12px; max-width:620px}
+  .cta p{color:#AEB6CC; font-size:17px; max-width:620px; margin:0 0 26px}
+  .cta-actions{display:flex; gap:10px; flex-wrap:wrap; position:relative; z-index:1}
+  .cta .btn.primary{background:var(--gold); border-color:var(--gold); color:var(--navy)}
+  .cta .btn:not(.primary){background:transparent; color:#fff; border-color:rgba(255,255,255,.3)}
+  .ccards{display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-top:16px}
+  .ccard{display:flex; align-items:center; gap:14px; background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:16px 18px; color:var(--ink)}
+  a.ccard:hover{text-decoration:none; border-color:var(--accent); transform:translateY(-2px)}
+  .ccard{transition:transform .15s,border-color .15s}
+  .ci{width:40px; height:40px; flex:none; border-radius:10px; background:var(--chip); color:var(--accent-ink); display:grid; place-items:center; font:700 16px Sora,sans-serif}
+  .ci svg{width:18px; height:18px}
+  .ccard small{display:block; font-size:12px; color:var(--muted)}
+  .ccard b{font-weight:600; font-size:14px; overflow-wrap:anywhere}
+  .cta{display:grid; grid-template-columns:1.5fr 1fr; gap:36px; align-items:center}
+  .cta h2{max-width:none}
+  .cta-side{position:relative; z-index:1; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); border-radius:16px; padding:22px 24px}
+  .side-t{color:#C9B6FF!important; font-size:12px!important; font-weight:600; text-transform:uppercase; letter-spacing:.08em; margin:0 0 12px!important}
+  .cta-side dl{margin:0}
+  .cta-side dl div{display:flex; justify-content:space-between; gap:14px; padding:9px 0; border-bottom:1px solid rgba(255,255,255,.08); font-size:14.5px}
+  .cta-side dl div:last-child{border-bottom:0}
+  .cta-side dt{color:#8F99B3}
+  .cta-side dd{margin:0; color:#fff; font-weight:500; text-align:right}
+  .ccard .go{margin-left:auto; color:var(--muted); transition:transform .15s,color .15s}
+  a.ccard:hover .go{color:var(--accent); transform:translateX(3px)}
+  footer{border-top:1px solid var(--line); padding:26px 0 36px; color:var(--muted); font-size:14px}
+  footer .wrap{display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px}
+  footer a{color:var(--muted); margin-left:18px}
+
+  @media (max-width:560px){
+    .hero{grid-template-columns:1fr}
+    .photo{justify-self:start; max-width:240px}
+  }
+  @media (max-width:860px){
+    .ccards{grid-template-columns:1fr 1fr}
+    .cta{padding:32px 24px; grid-template-columns:1fr}
+    .topbar{flex-direction:column; align-items:flex-start; gap:4px; padding:10px 0 0}
+    .tabs{width:100%; margin-left:-14px}
+    .hero{gap:32px; padding:20px 0 40px}
+    .sec{grid-template-columns:1fr; gap:16px; padding:34px 0}
+    .banner{grid-template-columns:1fr; padding:26px 22px}
+    .banner .motif{display:none}
+    .pbody{padding:22px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap topbar">
+    <a class="brand" href="#accueil" data-go="accueil">Sarra Lamouchi</a>
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button class="tab" role="tab" data-tab="accueil">Accueil</button>
+      <button class="tab" role="tab" data-tab="parcours">Expérience</button>
+      <button class="tab" role="tab" data-tab="projets">Projets</button>
+      <button class="tab" role="tab" data-tab="competences">Compétences</button>
+      <button class="tab" role="tab" data-tab="contact">Contact</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- =============== ACCUEIL =============== -->
+<section class="view" id="view-accueil" role="tabpanel">
+  <div class="hero">
+    <div>
+      <span class="eyebrow">Ouverte à un stage PFE de 6 mois en IA — février 2027</span>
+      <h1>Sarra Lamouchi</h1>
+      <p class="lead">J'entraîne, j'évalue et je mets en démo des modèles d'IA : <strong>NLP, LLM, systèmes RAG et computer vision</strong>, en traitant l'évaluation avec rigueur. Élève ingénieure en Statistique et Analyse de l'Information à l'ESSAI, Tunis.</p>
+      <div class="btns">
+        <button class="btn primary" data-go="projets">Voir mes projets</button>
+        <a class="btn" href="Sarra_Lamouchi_CV.pdf" target="_blank" rel="noopener">Mon CV</a>
+        <a class="btn" href="https://github.com/Sarra-Lamouchi"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg> GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/sarra-lamouchi/">LinkedIn</a>
+      </div>
+    </div>
+    <figure class="photo" style="margin:0"><div class="frame">SL<img src="photo.jpg" alt="Portrait de Sarra Lamouchi" onerror="this.remove()"></div></figure>
+  </div>
+
+  <div class="sec about">
+    <h2>À propos</h2>
+    <div>
+      <p>Je suis venue à l'IA par la statistique : mon diplôme à l'ESSAI (École Supérieure de la Statistique et de l'Analyse de l'Information, Tunis) est centré sur la statistique et l'analyse de données, et cette formation se voit dans ma façon de travailler. Je m'intéresse autant au modèle qu'à la manière de l'évaluer : comparer plusieurs approches, vérifier qu'un résultat tient sur plusieurs seeds, traquer les fuites entre train et test, et savoir dire quand un gain n'est pas significatif.</p>
+      <p>Je cherche actuellement un stage de fin d'études de 6 mois en ingénierie IA, en Europe, à partir de février 2027. À plus long terme, je souhaite approfondir la recherche à travers un master ou un doctorat.</p>
+      <ul class="tags"><li>NLP</li><li>LLM &amp; RAG</li><li>Fine-tuning &amp; LoRA</li><li>Computer vision</li><li>Évaluation de modèles</li><li>Explicabilité</li><li>Python</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- =============== EXPÉRIENCE =============== -->
+<section class="view" id="view-parcours" role="tabpanel">
+  <div class="sec">
+    <h2>Expérience</h2>
+    <ul class="timeline">
+      <li><time>Juil. – août 2026</time><h3>Stagiaire IA, <span class="org">ESSAI Assistant</span></h3><p>Conception et réalisation d'ESSAI Assistant, un assistant RAG pour les étudiants de l'école.</p></li>
+      <li><time>Juil. – août 2025</time><h3>Stagiaire Data Analyst &amp; BI, <span class="org">SFM Technologies</span></h3><p>Réalisation d'un pipeline de Business Intelligence.</p></li>
+    </ul>
+  </div>
+  <div class="sec">
+    <h2>Formation</h2>
+    <ul class="timeline">
+      <li><time>Depuis sept. 2024</time><h3>Cycle ingénieur, <span class="org">ESSAI</span></h3><p>Statistique et Analyse de l'Information, Tunis.</p></li>
+      <li><time>2022 – 2024</time><h3>Classes préparatoires, <span class="org">IPEIT</span></h3><p>Institut Préparatoire aux Études d'Ingénieurs de Tunis. Filière MP (Mathématiques-Physique).</p></li>
+      <li><time>2022</time><h3>Baccalauréat, <span class="org">section Mathématiques</span></h3><p></p></li>
+    </ul>
+  </div>
+  <div class="sec">
+    <h2>Vie associative</h2>
+    <ul class="timeline">
+      <li><h3>Membre, <span class="org">ASIA</span></h3><p>Association de l'ESSAI.</p></li>
+      <li><h3>Membre, <span class="org">ESSAI Machine Learning Club</span></h3><p>Club de machine learning de l'ESSAI.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- =============== PROJETS =============== -->
+<section class="view" id="view-projets" role="tabpanel">
+  <div class="chooser" role="tablist" aria-label="Projets">
+    <button class="chip" data-project="essai">ESSAI Assistant</button>
+    <button class="chip" data-project="faces">Deepfake Face Detector</button>
+    <button class="chip" data-project="medifact">MediFact-Detector</button>
+    <button class="chip" data-project="pii">Anonymisation PII</button>
+    <button class="chip" data-project="explora">ExploraDonnées</button>
+    <button class="chip" data-project="autres">Autres projets</button>
+  </div>
+
+  <!-- ESSAI Assistant -->
+  <article class="project" id="p-essai">
+    <div class="banner">
+      <div><h3 style="max-width:none;white-space:nowrap">Bienvenue dans ESSAI Assistant</h3><div class="bar"></div></div>
+      <div class="motif">question  →  <b>BM25</b> + <b>dense</b>
+           →  <b>RRF</b>  →  rerank
+           →  <i>LLM</i>  →  réponse sourcée</div>
+    </div>
+    <figure class="media">
+      <video controls preload="metadata" src="demo-essai.mp4" aria-label="Démo d'ESSAI Assistant"></video>
+      <figcaption>Démo : questions d'étudiants sur l'inscription, les documents de PFE et le règlement des examens.</figcaption>
+    </figure>
+    <div class="pbody">
+      <div class="meta">2026 · Stage d'ingénieur ASIA</div>
+      <h4>ESSAI Assistant : un assistant conversationnel basé sur le RAG</h4>
+      <p>Un assistant conversationnel qui répond aux questions académiques et administratives des étudiants de l'ESSAI à partir des documents officiels de l'école. Les PDF sont extraits avec PyMuPDF et Docling (OCR), indexés dans ChromaDB avec des embeddings multilingual-e5-base, puis interrogés par une <strong>recherche hybride BM25 + dense fusionnée par RRF</strong>, suivie d'un reranker bge-reranker-base. La génération passe par un LLM local (Llama 3 via Ollama, retenu après comparaison avec Qwen2.5) ou par l'API Cerebras.</p>
+      <p>Contre les hallucinations : un seuil de score minimal, des guardrails et le rejet des questions hors périmètre. L'évaluation porte sur le MRR, la Precision@1 et le taux de rejet hors périmètre.</p>
+      <div class="stats">
+        <div class="stat"><b>98 %</b><span>recall (mesure manuelle)</span></div>
+        <div class="stat"><b>99 %</b><span>fidélité (mesure manuelle)</span></div>
+        <div class="stat"><b>5–10 s</b><span>latence par réponse</span></div>
+      </div>
+      <ul class="stack"><li>Python</li><li>LangChain</li><li>ChromaDB</li><li>BM25 + dense</li><li>bge-reranker</li><li>Ollama · Llama 3</li><li>Cerebras API</li><li>Streamlit</li><li>Telegram</li></ul>
+      <div class="links"><a href="https://github.com/Sarra-Lamouchi/ESSAI-assistant"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>Code sur GitHub</a></div>
+    </div>
+  </article>
+
+  <!-- MediFact -->
+  <article class="project" id="p-medifact">
+    <div class="banner">
+      <div><h3>LoRA contre fine-tuning complet</h3><p>Désinformation médicale avec BERT et BioBERT</p><div class="bar"></div></div>
+      <div class="motif">W' = W + <b>B·A</b>
+r = 16   →   <i>0,54 %</i> entraîné
+macro-F1   <b>0,513</b> ± 0,010</div>
+    </div>
+    <figure class="media">
+      <img src="demo-medifact.jpg" alt="Démo Gradio de MediFact-Detector : « Exercise improves mental health. » est classée true à 100 %">
+      <figcaption>Démo Gradio : BioBERT + LoRA donne un verdict et la probabilité de chaque classe.</figcaption>
+    </figure>
+    <div class="pbody">
+      <div class="meta">2026 · NLP · Fine-tuning efficace</div>
+      <h4>MediFact-Detector : fine-tuning complet vs LoRA</h4>
+      <p>Peut-on égaler un fine-tuning complet en n'entraînant que <strong>0,54 % des paramètres</strong> ? Sur PubHealth (environ 11 800 affirmations de santé, 4 verdicts : true, false, mixture, unproven), j'ai comparé 6 approches : TF-IDF, un LLM zero-shot, puis BERT et BioBERT, chacun en fine-tuning complet et avec LoRA (r = 16, sur les projections query et value).</p>
+      <p>Le protocole est rigoureux : macro-F1 et perte pondérée face à des classes déséquilibrées, 3 seeds par configuration, intervalles de confiance bootstrap à 95 %. Résultat : <strong>BioBERT + LoRA obtient 0,513 ± 0,010 de macro-F1</strong>, en 543 s et 0,73 Go de mémoire GPU, contre 2,19 Go en fine-tuning complet. Comme les intervalles se chevauchent, je conclus à une équivalence pratique plutôt qu'à une supériorité. Le LLM zero-shot plafonne à 0,267.</p>
+      <div class="stats">
+        <div class="stat"><b>0,513</b><span>macro-F1 (moy. 3 seeds)</span></div>
+        <div class="stat"><b>≈ 3×</b><span>moins de mémoire GPU</span></div>
+        <div class="stat"><b>0,54 %</b><span>paramètres entraînés</span></div>
+      </div>
+      <details>
+        <summary>Les 6 approches comparées</summary>
+        <ul>
+          <li>LLM zero-shot (allam-2-7b) : 0,267</li>
+          <li>TF-IDF + régression logistique : 0,447</li>
+          <li>BERT, fine-tuning complet : 0,502 ± 0,010 (859 s, 2,37 Go)</li>
+          <li>BERT + LoRA : 0,504 ± 0,005 (588 s, 0,74 Go)</li>
+          <li>BioBERT, fine-tuning complet : 0,496 ± 0,007 (752 s, 2,19 Go)</li>
+          <li>BioBERT + LoRA : 0,513 ± 0,010 (543 s, 0,73 Go)</li>
+        </ul>
+      </details>
+      <ul class="stack"><li>PyTorch</li><li>Transformers</li><li>PEFT · LoRA</li><li>BERT · BioBERT</li><li>SHAP</li><li>Gradio</li><li>RTX 4050 (6 Go)</li></ul>
+      <div class="links"><a href="https://github.com/Sarra-Lamouchi/Medifact-detector-lora-encoders"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>Code sur GitHub</a></div>
+    </div>
+  </article>
+
+  <!-- Faces -->
+  <article class="project" id="p-faces">
+    <div class="banner">
+      <div><h3>Vrai visage ou StyleGAN ?</h3><p>Un CNN conçu de zéro face à ResNet18</p><div class="bar"></div></div>
+      <div class="motif">140 000 images
+CNN       <b>99,31 %</b>   2,6 M
+ResNet18  <b>99,54 %</b>   11,3 M</div>
+    </div>
+    <figure class="media">
+      <video controls preload="metadata" src="demo-facedetector.mp4" aria-label="Démo commentée du dashboard Gradio"></video>
+      <figcaption>Démo commentée du dashboard Gradio : prédiction des deux modèles, courbes et matrices de confusion.</figcaption>
+    </figure>
+    <div class="pbody">
+      <div class="meta">2026 · Computer vision · Projet ESSAI</div>
+      <h4>Deepfake Face Detector : CNN conçu de zéro vs ResNet18</h4>
+      <p>Un classifieur qui distingue les vrais visages des visages créés par StyleGAN, entraîné sur 140 000 images équilibrées. J'ai conçu <strong>FaceDetectorCNN</strong> moi-même (4 blocs Conv-BN-ReLU-Pool, 2,6 M de paramètres) et je l'ai comparé à un <strong>ResNet18</strong> pré-entraîné sur ImageNet en fine-tuning complet (11,3 M de paramètres). Le pipeline PyTorch utilise BCEWithLogitsLoss, Adam, ReduceLROnPlateau, l'early stopping et une sauvegarde du meilleur modèle.</p>
+      <p>Sur 20 000 images de test, ResNet18 atteint 99,54 % d'accuracy et converge 4 fois plus vite. Mon CNN obtient 99,31 % avec 4 fois moins de paramètres, ce qui le rend adapté au mobile et à l'edge.</p>
+      <div class="stats">
+        <div class="stat"><b>99,54 %</b><span>accuracy ResNet18</span></div>
+        <div class="stat"><b>99,31 %</b><span>accuracy CNN maison</span></div>
+        <div class="stat"><b>0,9999</b><span>AUC-ROC (ResNet18)</span></div>
+      </div>
+      <ul class="stack"><li>PyTorch</li><li>torchvision</li><li>Transfer learning</li><li>scikit-learn</li><li>Matplotlib · Seaborn</li><li>Gradio</li></ul>
+      <div class="links"><a href="https://github.com/Sarra-Lamouchi/Ai-image-detection"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>Code sur GitHub</a></div>
+    </div>
+  </article>
+
+  <!-- PII -->
+  <article class="project" id="p-pii">
+    <div class="banner">
+      <div><h3>Effacer les données personnelles, en local</h3><p>NER en français : regex + CamemBERT</p><div class="bar"></div></div>
+      <div class="motif">Cher <b>[NAME]</b>, écrivez à
+<b>[EMAIL]</b> avant le <b>[DATE]</b>.
+F1  <i>0,938</i> ± 0,007</div>
+    </div>
+    <div class="pbody">
+      <div class="meta">2026 · NLP · Données personnelles</div>
+      <h4>Détection et anonymisation de données personnelles en français</h4>
+      <p>Repérer et anonymiser 14 catégories de données personnelles (noms, emails, IBAN, adresses, identifiants…) dans des textes français, <strong>entièrement en local</strong>, sans envoyer de données à un service externe. J'ai comparé trois approches : des regex avec validation (contrôle mod-97 pour l'IBAN, algorithme de Luhn pour les cartes), un CRF et <strong>CamemBERT fine-tuné</strong> en classification de tokens.</p>
+      <p>Ma solution finale est <strong>hybride</strong> : les regex prennent les identifiants structurés, CamemBERT les entités qui dépendent du contexte. Elle apporte un gain de 4,9 % sur CamemBERT seul. Les entités détectées sont ensuite masquées (<code>[EMAIL]</code>) ou pseudonymisées de façon cohérente (<code>NAME_1</code>). J'ai aussi retiré du jeu de test les doublons présents dans le train, pour éviter toute fuite de données.</p>
+      <div class="stats">
+        <div class="stat"><b>0,938 ± 0,007</b><span>F1 CamemBERT (5 seeds)</span></div>
+        <div class="stat"><b>+4,9 %</b><span>gain de l'approche hybride</span></div>
+        <div class="stat"><b>14</b><span>catégories de PII</span></div>
+      </div>
+      <ul class="stack"><li>CamemBERT</li><li>Hugging Face</li><li>sklearn-crfsuite</li><li>seqeval</li><li>Regex</li><li>PyTorch</li></ul>
+      <div class="links"><a href="https://github.com/Sarra-Lamouchi/french-pii-detection-anonymization"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>Code sur GitHub</a></div>
+    </div>
+  </article>
+
+  <!-- Explora -->
+  <article class="project" id="p-explora">
+    <div class="banner">
+      <div><h3>L'analyse statistique sans code</h3><p>Une application Dash déployée en ligne</p><div class="bar"></div></div>
+      <div class="motif">import  →  nettoyage
+→  visualisation
+→  <b>Shapiro</b> · <b>Chi²</b> · <b>t-test</b></div>
+    </div>
+    <figure class="media">
+      <img src="explora-accueil.jpg" alt="Page d'accueil d'ExploraDonnées avec le menu latéral">
+      <figcaption>Page d'accueil de l'application.</figcaption>
+    </figure>
+    <div class="pbody">
+      <div class="meta">2025 · Application web · Analyse de données</div>
+      <h4>ExploraDonnées</h4>
+      <p>Une application web multi-pages, <strong>déployée en ligne</strong>, qui permet à n'importe qui d'importer un fichier CSV ou Excel, puis de le nettoyer (imputation par la moyenne, le mode ou KNN, normalisation, dédoublonnage), de le visualiser (histogrammes, boxplots, corrélations, QQ-plots) et de lancer des tests statistiques (Shapiro-Wilk, Kolmogorov-Smirnov, Pearson, Spearman, Chi², t de Student). Les données nettoyées et les graphiques s'exportent, et un bloc-notes permet de garder ses analyses.</p>
+      <ul class="stack"><li>Dash</li><li>Plotly</li><li>Pandas</li><li>SciPy</li><li>scikit-learn</li><li>Dash Bootstrap</li><li>Render</li></ul>
+      <div class="links">
+        <a class="live" href="https://exploradonnees.onrender.com"><span class="pulse"></span>Tester l'application en direct<span class="arr">↗</span></a>
+        <a href="https://github.com/Sarra-Lamouchi/ExploraDonnees_app"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>Code sur GitHub</a>
+      </div>
+    </div>
+  </article>
+
+  <!-- Autres -->
+  <article class="project" id="p-autres">
+    <div class="pbody">
+      <div class="meta">Autres projets</div>
+      <h4>Machine learning, data et travail en équipe</h4>
+      <div class="grid">
+        <div class="mini">
+          <div class="k">Travail en équipe · Web</div>
+          <h5>Kitika Hotel : gestion hôtelière</h5>
+          <p>Contribution au frontend Angular d'une application full-stack (Angular, Spring Boot) : refonte du tableau de bord analytique avec Chart.js.</p>
+          <a href="https://github.com/modou2-DIA/ProjetKitika" style="font-size:14px;font-weight:500">Dépôt de l'équipe →</a>
+        </div>
+        <div class="mini">
+          <div class="k">Machine learning · Explicabilité</div>
+          <h5>Prédiction du churn client (Telco)</h5>
+          <p>Prédire les clients d'un opérateur télécom qui risquent de partir, et expliquer les facteurs de départ avec SHAP.</p>
+          <ul class="stack" style="margin:0"><li>scikit-learn</li><li>SHAP</li><li>Pandas</li></ul>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- =============== COMPÉTENCES =============== -->
+<section class="view" id="view-competences" role="tabpanel">
+  <div class="sec">
+    <h2>Compétences</h2>
+    <div>
+      <div class="skillgroup"><h3>1 · Langages</h3><ul class="tags"><li>Python</li><li>R</li><li>SQL</li><li>JavaScript</li></ul></div>
+      <div class="skillgroup"><h3>2 · Data &amp; visualisation</h3><ul class="tags"><li>Pandas · NumPy</li><li>SciPy</li><li>Plotly · Matplotlib · Seaborn · ggplot2</li></ul></div>
+      <div class="skillgroup"><h3>3 · Machine learning</h3><ul class="tags"><li>scikit-learn</li><li>Apprentissage supervisé</li><li>Tests statistiques</li><li>Explicabilité (SHAP)</li></ul></div>
+      <div class="skillgroup"><h3>4 · Deep learning, NLP &amp; vision</h3><ul class="tags"><li>BERT · BioBERT · CamemBERT</li><li>Fine-tuning · PEFT · LoRA</li><li>NER</li><li>CNN · Transfer learning</li></ul></div>
+      <div class="skillgroup"><h3>5 · AI &amp; LLMs</h3><ul class="tags"><li>PyTorch</li><li>Hugging Face</li><li>LangChain</li><li>LangGraph</li><li>RAG</li><li>Agents</li><li>Transformers</li><li>Embeddings</li></ul></div>
+      <div class="skillgroup"><h3>6 · Démos &amp; déploiement</h3><ul class="tags"><li>Gradio</li><li>Streamlit</li><li>Dash</li><li>Render</li><li>Git · GitHub</li></ul></div>
+      <div class="skillgroup"><h3>Langues</h3><ul class="tags"><li>Arabe — natif</li><li>Français — DELF B2</li><li>Anglais — courant</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- =============== CONTACT =============== -->
+<section class="view" id="view-contact" role="tabpanel">
+  <div class="cta">
+    <div class="cta-main">
+      <span class="eyebrow">Disponible dès février 2027</span>
+      <h2>Des modèles d'IA qui tiennent leurs promesses.</h2>
+      <p>Je cherche un stage de fin d'études de 6 mois en ingénierie IA, en Europe. Vous avez un sujet en NLP, en LLM ou en RAG ? Parlons-en.</p>
+      <div class="cta-actions">
+        <a class="btn primary" href="Sarra_Lamouchi_CV.pdf" target="_blank" rel="noopener">Voir mon CV ↗</a>
+        <button class="btn" id="copy-mail" type="button">Copier l'adresse</button>
+      </div>
+    </div>
+    <div class="cta-side">
+      <p class="side-t">Ce que je recherche</p>
+      <dl>
+        <div><dt>Type</dt><dd>Stage de fin d'études (PFE)</dd></div>
+        <div><dt>Durée</dt><dd>6 mois</dd></div>
+        <div><dt>Début</dt><dd>Février 2027</dd></div>
+        <div><dt>Lieu</dt><dd>Europe</dd></div>
+        <div><dt>Domaines</dt><dd>NLP · LLM · RAG · Vision</dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="ccards">
+    <a class="ccard" href="mailto:lamouchisara34@gmail.com"><span class="ci">@</span><span><small>Email</small><b>lamouchisara34@gmail.com</b></span><span class="go">→</span></a>
+    <a class="ccard" href="https://www.linkedin.com/in/sarra-lamouchi/"><span class="ci">in</span><span><small>LinkedIn</small><b>in/sarra-lamouchi</b></span><span class="go">→</span></a>
+    <a class="ccard" href="https://github.com/Sarra-Lamouchi"><span class="ci"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg></span><span><small>GitHub</small><b>Sarra-Lamouchi</b></span><span class="go">→</span></a>
+    <a class="ccard" href="Sarra_Lamouchi_CV.pdf" target="_blank" rel="noopener"><span class="ci">CV</span><span><small>Curriculum vitæ</small><b>Ouvrir le PDF</b></span><span class="go">↗</span></a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Sarra Lamouchi</span>
+    <span><a href="https://github.com/Sarra-Lamouchi">GitHub</a><a href="https://www.linkedin.com/in/sarra-lamouchi/">LinkedIn</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var views = ['accueil','parcours','projets','competences','contact'];
+  var projects = ['essai','medifact','faces','pii','explora','autres'];
+  function pauseVideos(){ document.querySelectorAll('video').forEach(function(v){ try{v.pause();}catch(e){} }); }
+  function showProject(p){
+    pauseVideos();
+    projects.forEach(function(id){ document.getElementById('p-'+id).classList.toggle('active', id===p); });
+    document.querySelectorAll('.chip').forEach(function(c){ c.setAttribute('aria-selected', c.dataset.project===p ? 'true':'false'); });
+  }
+  function route(){
+    var h = (location.hash||'').replace('#','');
+    var view = 'accueil', proj = null;
+    if (h.indexOf('projet-')===0){ view='projets'; proj=h.slice(7); }
+    else if (views.indexOf(h)>-1){ view=h; }
+    if (view==='projets' && projects.indexOf(proj)<0) proj='essai';
+    pauseVideos();
+    views.forEach(function(v){ document.getElementById('view-'+v).classList.toggle('active', v===view); });
+    document.querySelectorAll('.tab').forEach(function(t){ t.setAttribute('aria-selected', t.dataset.tab===view ? 'true':'false'); });
+    if (proj) showProject(proj);
+    window.scrollTo(0,0);
+  }
+  function go(t){ if (('#'+t)===location.hash) route(); else location.hash=t; }
+  document.querySelectorAll('.tab').forEach(function(t){ t.addEventListener('click', function(){ go(t.dataset.tab); }); });
+  document.querySelectorAll('.chip').forEach(function(c){ c.addEventListener('click', function(){ go('projet-'+c.dataset.project); }); });
+  document.querySelectorAll('[data-go]').forEach(function(el){ el.addEventListener('click', function(e){ e.preventDefault(); go(el.dataset.go); }); });
+  var cm=document.getElementById('copy-mail');
+  if(cm) cm.addEventListener('click',function(){
+    var t=cm.textContent;
+    try{ navigator.clipboard.writeText('lamouchisara34@gmail.com').then(function(){cm.textContent='Adresse copiée ✓';setTimeout(function(){cm.textContent=t;},1800);},function(){cm.textContent='lamouchisara34@gmail.com';}); }
+    catch(e){ cm.textContent='lamouchisara34@gmail.com'; }
+  });
+  window.addEventListener('hashchange', route);
+  route();
+})();
+</script>
+</body>
+</html>
