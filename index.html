@@ -181,6 +181,10 @@
     .banner .motif{display:none}
     .pbody{padding:22px}
   }
+  .kgal figcaption{display:flex; justify-content:space-between; align-items:center; gap:12px}
+  .kg-nav{display:flex; align-items:center; gap:8px; white-space:nowrap}
+  .kg-nav button{appearance:none; border:1px solid #3A4560; background:transparent; color:#fff; width:30px; height:30px; border-radius:50%; cursor:pointer; font-size:17px; line-height:1}
+  .kg-nav button:hover{border-color:#C9B6FF}
 </style>
 </head>
 <body>
@@ -412,9 +416,14 @@ F1  <i>0,938</i> ± 0,007</div>
 →  <b>Airflow</b>  →  tables KPI
 →  <i>Spring Boot</i>  →  Angular</div>
     </div>
+    <figure class="media kgal">
+      <img id="kg-img" src="kitika-dashboard.jpg" alt="Capture de l'application Kitika Hotel">
+      <figcaption><span id="kg-cap">Dashboard direction : taux d'occupation, revenu journalier, ADR et RevPAR</span>
+        <span class="kg-nav"><button type="button" data-d="-1" aria-label="Précédente">‹</button><span id="kg-n">1 / 8</span><button type="button" data-d="1" aria-label="Suivante">›</button></span></figcaption>
+    </figure>
     <div class="pbody">
       <div class="meta">2025 · Stage SFM Technologies · Full-stack &amp; BI · Travail en équipe</div>
-      <h4>Kitika Hotel : système de gestion hôtelière intégré</h4>
+      <h4>Mise en place d'un système de gestion de données intégré pour l'hôtel Kitika</h4>
       <p>Pendant mon stage chez SFM Technologies, j'ai participé en binôme, selon la méthode Scrum, au développement d'un système qui centralise les données d'un hôtel de 43 chambres à Bangui : réservations, hébergement, restauration, facturation et stock, avec des interfaces adaptées à chaque rôle (réception, gouvernante, direction).</p>
       <p>Côté <strong>frontend Angular</strong>, j'ai construit des modules par domaine métier et des composants réutilisables : cartes KPI, tableaux filtrables, formulaires réactifs et tableaux de bord Chart.js. Côté <strong>backend Spring Boot</strong>, j'ai conçu des entités JPA et des API REST (réservations, tarification dynamique avec cotation en temps réel, endpoints KPI), sécurisées par JWT et testées avec Postman. Enfin, j'ai mis en place un <strong>pipeline BI</strong> : un ETL PySpark orchestré par Airflow, qui produit des tables analytiques quotidiennes. J'ai aussi participé à la définition des indicateurs avec le client.</p>
       <div class="stats">
@@ -439,6 +448,12 @@ F1  <i>0,938</i> ± 0,007</div>
           <p>Prédire les clients d'un opérateur télécom qui risquent de partir, et expliquer les facteurs de départ avec SHAP.</p>
           <ul class="stack" style="margin:0"><li>scikit-learn</li><li>SHAP</li><li>Pandas</li></ul>
         </div>
+        <div class="mini">
+          <div class="k">Reinforcement learning · LLM</div>
+          <h5>RLHF : aligner un LLM sur les préférences humaines</h5>
+          <p>Projet en Deep Learning / RL à l'ESSAI couvrant la chaîne d'alignement d'un LLM : fine-tuning supervisé (SFT), reward model, RLHF avec PPO, comparaison avec DPO et analyse du reward hacking.</p>
+          <ul class="stack" style="margin:0"><li>RL</li><li>LLM</li><li>SFT</li><li>Reward model</li><li>PPO</li><li>DPO</li><li>Reward hacking</li></ul>
+        </div>
       </div>
     </div>
   </article>
@@ -449,7 +464,7 @@ F1  <i>0,938</i> ± 0,007</div>
   <div class="sec">
     <h2>Compétences</h2>
     <div>
-      <div class="skillgroup"><h3>1 · Langages</h3><ul class="tags"><li>Python</li><li>R</li><li>SQL</li><li>JavaScript · TypeScript</li><li>Java</li></ul></div>
+      <div class="skillgroup"><h3>1 · Langages</h3><ul class="tags"><li>Python</li><li>R</li><li>SQL</li><li>JavaScript · TypeScript</li></ul></div>
       <div class="skillgroup"><h3>2 · Data &amp; visualisation</h3><ul class="tags"><li>Pandas · NumPy</li><li>SciPy</li><li>Plotly · Matplotlib · Seaborn · ggplot2</li></ul></div>
       <div class="skillgroup"><h3>3 · Machine learning</h3><ul class="tags"><li>scikit-learn</li><li>Apprentissage supervisé</li><li>Tests statistiques</li><li>Explicabilité (SHAP)</li></ul></div>
       <div class="skillgroup"><h3>4 · Deep learning, NLP &amp; vision</h3><ul class="tags"><li>BERT · BioBERT · CamemBERT</li><li>Fine-tuning · PEFT · LoRA</li><li>NER</li><li>CNN · Transfer learning</li></ul></div>
@@ -533,6 +548,13 @@ F1  <i>0,938</i> ± 0,007</div>
     try{ navigator.clipboard.writeText('lamouchisara34@gmail.com').then(function(){cm.textContent='Adresse copiée ✓';setTimeout(function(){cm.textContent=t;},1800);},function(){cm.textContent='lamouchisara34@gmail.com';}); }
     catch(e){ cm.textContent='lamouchisara34@gmail.com'; }
   });
+  var kg=[["dashboard", "Dashboard direction : taux d'occupation, revenu journalier, ADR et RevPAR"], ["sejours", "Gestion des séjours : fiche client et total du séjour"], ["groupes", "Réservations groupées pour les sociétés"], ["reservation", "Formulaire de nouvelle réservation"], ["invites", "Liste des invités : présences et arrivées du jour"], ["chambres", "Gestion des chambres (gouvernante)"], ["restauration", "Gestion de la restauration : consommations et commandes"], ["utilisateurs", "Gestion des utilisateurs et des rôles"]], ki=0;
+  document.querySelectorAll('.kg-nav button').forEach(function(b){ b.addEventListener('click',function(){
+    ki=(ki+(+b.dataset.d)+kg.length)%kg.length;
+    document.getElementById('kg-img').src='kitika-'+kg[ki][0]+'.jpg';
+    document.getElementById('kg-cap').textContent=kg[ki][1];
+    document.getElementById('kg-n').textContent=(ki+1)+' / '+kg.length;
+  }); });
   window.addEventListener('hashchange', route);
   route();
 })();
