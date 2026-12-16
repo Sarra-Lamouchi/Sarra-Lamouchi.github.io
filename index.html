@@ -237,7 +237,7 @@
     <h2>Expérience</h2>
     <ul class="timeline">
       <li><time>Juil. – août 2026</time><h3>Stagiaire IA, <span class="org">ESSAI Assistant</span></h3><p>Conception et réalisation d'ESSAI Assistant, un assistant RAG pour les étudiants de l'école.</p></li>
-      <li><time>Juil. – août 2025</time><h3>Stagiaire Data &amp; BI, <span class="org">SFM Technologies</span></h3><p>Développement en équipe Scrum d'un système de gestion hôtelière pour l'hôtel Kitika : tableaux de bord Angular, API REST Spring Boot et pipeline BI PySpark / Airflow pour le calcul automatisé des indicateurs (taux d'occupation, ADR, RevPAR). <a href="#projet-kitika" data-go="projet-kitika">Voir le projet →</a></p></li>
+      <li><time>Juil. – août 2025</time><h3>Stagiaire Data &amp; BI, <span class="org">SFM Technologies</span></h3><p>Système de gestion hôtelière pour l'hôtel Kitika, en équipe Scrum : frontend Angular et tableaux de bord d'analyse des KPI (taux d'occupation, ADR, RevPAR). <a href="#projet-autres" data-go="projet-autres">Voir le projet →</a></p></li>
     </ul>
   </div>
   <div class="sec">
@@ -265,7 +265,6 @@
     <button class="chip" data-project="medifact">MediFact-Detector</button>
     <button class="chip" data-project="pii">Anonymisation PII</button>
     <button class="chip" data-project="explora">ExploraDonnées</button>
-    <button class="chip" data-project="kitika">Kitika Hotel</button>
     <button class="chip" data-project="autres">Autres projets</button>
   </div>
 
@@ -408,34 +407,6 @@ F1  <i>0,938</i> ± 0,007</div>
     </div>
   </article>
 
-  <!-- Kitika -->
-  <article class="project" id="p-kitika">
-    <div class="banner">
-      <div><h3>Piloter un hôtel par ses données</h3><p>Un système de gestion intégré pour un client réel</p><div class="bar"></div></div>
-      <div class="motif">PostgreSQL  →  <b>PySpark</b>
-→  <b>Airflow</b>  →  tables KPI
-→  <i>Spring Boot</i>  →  Angular</div>
-    </div>
-    <figure class="media kgal">
-      <img id="kg-img" src="kitika-dashboard.jpg" alt="Capture de l'application Kitika Hotel">
-      <figcaption><span id="kg-cap">Dashboard direction : taux d'occupation, revenu journalier, ADR et RevPAR</span>
-        <span class="kg-nav"><button type="button" data-d="-1" aria-label="Précédente">‹</button><span id="kg-n">1 / 8</span><button type="button" data-d="1" aria-label="Suivante">›</button></span></figcaption>
-    </figure>
-    <div class="pbody">
-      <div class="meta">2025 · Stage SFM Technologies · Full-stack &amp; BI · Travail en équipe</div>
-      <h4>Mise en place d'un système de gestion de données intégré pour l'hôtel Kitika</h4>
-      <p>Pendant mon stage chez SFM Technologies, j'ai participé en binôme, selon la méthode Scrum, au développement d'un système qui centralise les données d'un hôtel de 43 chambres à Bangui : réservations, hébergement, restauration, facturation et stock, avec des interfaces adaptées à chaque rôle (réception, gouvernante, direction).</p>
-      <p>Côté <strong>frontend Angular</strong>, j'ai construit des modules par domaine métier et des composants réutilisables : cartes KPI, tableaux filtrables, formulaires réactifs et tableaux de bord Chart.js. Côté <strong>backend Spring Boot</strong>, j'ai conçu des entités JPA et des API REST (réservations, tarification dynamique avec cotation en temps réel, endpoints KPI), sécurisées par JWT et testées avec Postman. Enfin, j'ai mis en place un <strong>pipeline BI</strong> : un ETL PySpark orchestré par Airflow, qui produit des tables analytiques quotidiennes. J'ai aussi participé à la définition des indicateurs avec le client.</p>
-      <div class="stats">
-        <div class="stat"><b>5</b><span>modules intégrés</span></div>
-        <div class="stat"><b>4</b><span>sprints Scrum</span></div>
-        <div class="stat"><b>3</b><span>KPI clés : occupation, ADR, RevPAR</span></div>
-      </div>
-      <ul class="stack"><li>Angular</li><li>TypeScript</li><li>Spring Boot</li><li>Java</li><li>MySQL</li><li>PySpark</li><li>Airflow</li><li>Chart.js</li><li>Tailwind</li><li>JWT</li><li>Postman</li><li>Scrum</li></ul>
-      <div class="links"><a href="https://github.com/modou2-DIA/ProjetKitika"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>Dépôt de l'équipe</a></div>
-    </div>
-  </article>
-
   <!-- Autres -->
   <article class="project" id="p-autres">
     <div class="pbody">
@@ -453,6 +424,16 @@ F1  <i>0,938</i> ± 0,007</div>
           <h5>RLHF : aligner un LLM sur les préférences humaines</h5>
           <p>Projet en Deep Learning / RL à l'ESSAI couvrant la chaîne d'alignement d'un LLM : fine-tuning supervisé (SFT), reward model, RLHF avec PPO, comparaison avec DPO et analyse du reward hacking.</p>
           <ul class="stack" style="margin:0"><li>RL</li><li>LLM</li><li>SFT</li><li>Reward model</li><li>PPO</li><li>DPO</li><li>Reward hacking</li></ul>
+        </div>
+        <div class="mini" id="kitika" style="grid-column:1/-1">
+          <div class="k">Stage SFM Technologies · Frontend · KPI</div>
+          <h5>Mise en place d'un système de gestion de données intégré pour l'hôtel Kitika</h5>
+          <p>Pendant mon stage chez SFM Technologies, j'ai travaillé en équipe Scrum sur le système de gestion d'un hôtel. J'ai réalisé le frontend Angular (modules par métier, tableaux et formulaires) et les tableaux de bord d'analyse des KPI : taux d'occupation, revenu, ADR et RevPAR. J'étais en contact direct avec le client pour recueillir ses besoins et valider les fonctionnalités.</p>
+          <figure class="media kgal" style="margin:12px 0 0;border-radius:10px;overflow:hidden">
+      <img id="kg-img" src="kitika-dashboard.jpg" alt="Capture de l'application Kitika Hotel">
+      <figcaption><span id="kg-cap">Dashboard direction : taux d'occupation, revenu journalier, ADR et RevPAR</span>
+        <span class="kg-nav"><button type="button" data-d="-1" aria-label="Précédente">‹</button><span id="kg-n">1 / 8</span><button type="button" data-d="1" aria-label="Suivante">›</button></span></figcaption>
+    </figure>
         </div>
       </div>
     </div>
@@ -519,7 +500,7 @@ F1  <i>0,938</i> ± 0,007</div>
 <script>
 (function(){
   var views = ['accueil','parcours','projets','competences','contact'];
-  var projects = ['essai','medifact','faces','pii','explora','kitika','autres'];
+  var projects = ['essai','medifact','faces','pii','explora','autres'];
   function pauseVideos(){ document.querySelectorAll('video').forEach(function(v){ try{v.pause();}catch(e){} }); }
   function showProject(p){
     pauseVideos();
